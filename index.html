@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>😡 Rage Obby — Partage ton score</title>
+<!-- Open Graph / Twitter Card : un joli aperçu quand le lien est partagé -->
+<meta property="og:title" content="😡 Rage Obby — bats mon score !" />
+<meta property="og:description" content="Obby Roblox procédural : cours, ramasse, grimpe le classement. Tu peux me battre ?" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root{--bg:#0f1118;--card:#1a1530;--txt:#fff;--mut:#a7adc4;--acc:#7c5cff}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    font-family:'Segoe UI',Roboto,system-ui,sans-serif;color:var(--txt);
+    background:radial-gradient(1200px 600px at 50% -10%,#241a47,#0f1118)}
+  .wrap{width:min(440px,92vw);text-align:center;padding:20px}
+  .card{background:linear-gradient(180deg,#241a47,#15122a);border:2px solid var(--acc);
+    border-radius:22px;padding:28px 22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  h1{font-size:30px;margin:0 0 6px}
+  .score{font-size:46px;font-weight:900;margin:14px 0;color:#ffd75a}
+  .who{color:var(--mut);font-size:15px}
+  .cta{margin:18px 0 6px;font-size:15px;color:#cfd3e6}
+  a.btn,button.btn{display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;margin:8px 0;padding:13px;border-radius:12px;border:none;cursor:pointer;
+    font-size:15px;font-weight:700;color:#fff;text-decoration:none}
+  .x{background:#000} .fb{background:#1877f2} .wa{background:#25d366} .cp{background:#3a3550}
+  .play{background:var(--acc);margin-top:14px}
+  .foot{margin-top:16px;color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1 id="game">😡 Rage Obby</h1>
+    <div class="who" id="who">Mon score sur ce parcours :</div>
+    <div class="score" id="score">🏅 —</div>
+    <div class="cta">Tu penses faire mieux ? 😏 Partage et défie tes amis !</div>
+
+    <a class="btn x"  id="bx"  target="_blank" rel="noopener">𝕏  Partager sur X / Twitter</a>
+    <a class="btn fb" id="bfb" target="_blank" rel="noopener">f  Partager sur Facebook</a>
+    <a class="btn wa" id="bwa" target="_blank" rel="noopener">🟢  Partager sur WhatsApp</a>
+    <button class="btn cp" id="bcp">🔗  Copier le lien</button>
+
+    <a class="btn play" id="bplay" target="_blank" rel="noopener">▶️  Jouer maintenant</a>
+  </div>
+  <div class="foot">Page de partage — Rage Obby (Roblox)</div>
+</div>
+
+<script>
+  // Paramètres : ?game=Rage%20Obby&score=1234&name=Pseudo&url=<lien roblox>
+  const q = new URLSearchParams(location.search);
+  const game = q.get("game") || "Rage Obby";
+  const score = q.get("score");
+  const name = q.get("name");
+  // ⬇️ Mets l'URL de TON expérience Roblox ici (ou passe-la en ?url=)
+  const gameUrl = q.get("url") || "https://www.roblox.com/games/0000000000/Rage-Obby";
+  const hashtags = "RageObby,Roblox,Obby";
+
+  document.getElementById("game").textContent = "😡 " + game;
+  if (name) document.getElementById("who").textContent = "Le score de " + name + " :";
+  document.getElementById("score").textContent = score ? ("🏅 " + Number(score).toLocaleString("fr-FR")) : "🏅 Bats le record !";
+
+  const text = score
+    ? `J'ai fait ${score} sur ${game} 😤 tu peux me battre ?`
+    : `Viens grimper le classement sur ${game} 🧗`;
+
+  const enc = encodeURIComponent;
+  document.getElementById("bx").href  = `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(gameUrl)}&hashtags=${enc(hashtags)}`;
+  document.getElementById("bfb").href = `https://www.facebook.com/sharer/sharer.php?u=${enc(gameUrl)}`;
+  document.getElementById("bwa").href = `https://wa.me/?text=${enc(text + " " + gameUrl)}`;
+  document.getElementById("bplay").href = gameUrl;
+
+  document.getElementById("bcp").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(gameUrl); document.getElementById("bcp").textContent = "✅ Lien copié !"; }
+    catch { prompt("Copie ce lien :", gameUrl); }
+  });
+</script>
+</body>
+</html>
